@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="glitch" data-text="MEME QUIZ">MEME QUIZ</h1>
+            <p>Are you a true meme lord?</p>
+            <div class="high-score-display bounce-subtle">🏆 Best Score: <span id="start-high-score">0</span> 🏆</div>
+            <button id="start-btn" class="primary-btn">PLAY NOW</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="header-stats">
+                <div class="level-indicator">Level: <span id="current-level">1</span></div>
+                <div class="score-indicator">Score: <span id="current-score">0</span></div>
+                <div class="high-score-indicator">Best: <span id="current-high-score">0</span></div>
+            </div>
+            <div class="timer-bar-container">
+                <div id="timer-bar"></div>
+            </div>
+            
+            <div id="question-container">
+                <h2 id="question-text">Loading question...</h2>
+            </div>
+
+            <div id="options-container" class="options-grid">
+                <!-- Options will be dynamically injected here -->
+            </div>
+            
+            <div class="game-controls">
+                <button id="skip-btn" class="control-btn skip">SKIP ⏭️</button>
+                <button id="finish-btn" class="control-btn finish">FINISH 🛑</button>
+            </div>
+        </div>
+
+        <!-- Level Up / Transition Screen -->
+        <div id="level-up-screen" class="screen hidden">
+            <h1 class="bounce">LEVEL UP!</h1>
+            <p class="flavor-text">Doge approves.</p>
+            <button id="next-level-btn" class="primary-btn">NEXT QUESTION</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen hidden">
+            <h1>GAME OVER</h1>
+            <p class="p-small">You survived until Level <span id="final-level"></span></p>
+            <p class="p-small">Final Score: <span id="final-score"></span></p>
+            <div class="high-score-display">All-Time Best: <span id="final-high-score"></span></div>
+            <button id="restart-btn" class="primary-btn">TRY AGAIN</button>
+        </div>
+    </div>
+    
+    <!-- Confetti Canvas -->
+    <canvas id="confetti"></canvas>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
